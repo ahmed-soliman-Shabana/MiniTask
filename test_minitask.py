@@ -90,3 +90,13 @@ def test_count_tasks_with_fixture(sample_tasks):
 
 def test_summary_with_fixture(sample_tasks):
     assert get_task_summary(sample_tasks) == "You have 2 tasks"
+
+def test_get_pending_tasks():
+    from minitask import get_pending_tasks
+
+    tasks = ["Study Python", "Learn Git"]
+
+    result = get_pending_tasks(tasks)
+
+    assert result == ["Study Python", "Learn Git"]
+    assert result is not tasks

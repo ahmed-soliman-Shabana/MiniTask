@@ -14,7 +14,8 @@ def count_tasks(tasks):
 def get_task_summary(tasks):
     total = count_tasks(tasks)
     return f"You have {total} tasks"
-
+def get_pending_tasks(tasks):
+    return tasks.copy()
 
 def main():
     tasks = []
