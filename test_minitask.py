@@ -1,7 +1,7 @@
 
 import pytest
 
-from minitask import add_task, count_tasks, get_task_summary
+from minitask import add_task, count_tasks, get_task_summary, get_pending_tasks, complete_task
 
 
 # Fixture
@@ -100,3 +100,27 @@ def test_get_pending_tasks():
 
     assert result == ["Study Python", "Learn Git"]
     assert result is not tasks
+
+    from minitask import complete_task
+
+
+def test_complete_task():
+    tasks = ["Study Python", "Learn Git"]
+
+    result = complete_task(tasks, "Study Python")
+
+    assert result == ["Learn Git"]
+
+
+def test_complete_task_not_found():
+    tasks = ["Study Python"]
+
+    with pytest.raises(ValueError):
+        complete_task(tasks, "Learn Git")
+
+
+def test_complete_task_empty_list():
+    tasks = []
+
+    with pytest.raises(ValueError):
+        complete_task(tasks, "Study Python")
