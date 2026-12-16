@@ -90,3 +90,5 @@ def test_count_tasks_with_fixture(sample_tasks):
 
 def test_summary_with_fixture(sample_tasks):
     assert get_task_summary(sample_tasks) == "You have 2 tasks"
+def test_intentional_failure():
+    assert 1 == 2
