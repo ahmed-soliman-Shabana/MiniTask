@@ -1,7 +1,13 @@
 
 import pytest
 
-from minitask import add_task, count_tasks, get_task_summary, get_pending_tasks, complete_task
+from minitask import (
+    add_task,
+    count_tasks,
+    get_task_summary,
+    get_pending_tasks,
+    complete_task,
+)
 
 
 # Fixture
@@ -67,7 +73,7 @@ def test_add_task_with_spaces():
         add_task(tasks, "   ")
 
 
-# Parametrized Test
+# Parametrized Tests
 
 @pytest.mark.parametrize(
     "tasks, expected",
@@ -91,9 +97,10 @@ def test_count_tasks_with_fixture(sample_tasks):
 def test_summary_with_fixture(sample_tasks):
     assert get_task_summary(sample_tasks) == "You have 2 tasks"
 
-def test_get_pending_tasks():
-    from minitask import get_pending_tasks
 
+# Pending Tasks Test
+
+def test_get_pending_tasks():
     tasks = ["Study Python", "Learn Git"]
 
     result = get_pending_tasks(tasks)
@@ -101,26 +108,31 @@ def test_get_pending_tasks():
     assert result == ["Study Python", "Learn Git"]
     assert result is not tasks
 
-    from minitask import complete_task
 
+# Task Completion Tests
 
 def test_complete_task():
     tasks = ["Study Python", "Learn Git"]
+    completed_tasks = []
 
-    result = complete_task(tasks, "Study Python")
+    result = complete_task(tasks, completed_tasks, "Study Python")
 
-    assert result == ["Learn Git"]
+    assert result == ["Study Python"]
+    assert tasks == ["Learn Git"]
+    assert completed_tasks == ["Study Python"]
 
 
 def test_complete_task_not_found():
     tasks = ["Study Python"]
+    completed_tasks = []
 
     with pytest.raises(ValueError):
-        complete_task(tasks, "Learn Git")
+        complete_task(tasks, completed_tasks, "Learn Git")
 
 
 def test_complete_task_empty_list():
     tasks = []
+    completed_tasks = []
 
     with pytest.raises(ValueError):
-        complete_task(tasks, "Study Python")
+        complete_task(tasks, completed_tasks, "Study Python")
