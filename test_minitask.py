@@ -1,0 +1,60 @@
+
+import pytest
+
+from minitask import add_task, count_tasks, get_task_summary
+
+
+# Normal Tests
+
+def test_add_task():
+    tasks = []
+    result = add_task(tasks, "Study Python")
+    assert result == ["Study Python"]
+
+
+def test_count_tasks():
+    tasks = ["Study Python", "Learn Git"]
+    result = count_tasks(tasks)
+    assert result == 2
+
+
+def test_get_task_summary():
+    tasks = ["Study Python", "Learn Git"]
+    result = get_task_summary(tasks)
+    assert result == "You have 2 tasks"
+
+
+# Edge Case Tests
+
+def test_add_task_to_empty_list():
+    tasks = []
+    result = add_task(tasks, "Learn Testing")
+    assert len(result) == 1
+
+
+def test_count_empty_list():
+    tasks = []
+    result = count_tasks(tasks)
+    assert result == 0
+
+
+def test_empty_task_summary():
+    tasks = []
+    result = get_task_summary(tasks)
+    assert result == "You have 0 tasks"
+
+
+# Exception Tests
+
+def test_add_empty_task():
+    tasks = []
+
+    with pytest.raises(ValueError):
+        add_task(tasks, "")
+
+
+def test_add_task_with_spaces():
+    tasks = []
+
+    with pytest.raises(ValueError):
+        add_task(tasks, "   ")
