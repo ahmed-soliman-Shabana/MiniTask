@@ -4,6 +4,13 @@ import pytest
 from minitask import add_task, count_tasks, get_task_summary
 
 
+# Fixture
+
+@pytest.fixture
+def sample_tasks():
+    return ["Study Python", "Learn Git"]
+
+
 # Normal Tests
 
 def test_add_task():
@@ -58,3 +65,28 @@ def test_add_task_with_spaces():
 
     with pytest.raises(ValueError):
         add_task(tasks, "   ")
+
+
+# Parametrized Test
+
+@pytest.mark.parametrize(
+    "tasks, expected",
+    [
+        ([], 0),
+        (["Study Python"], 1),
+        (["Study Python", "Learn Git"], 2),
+        (["A", "B", "C"], 3),
+    ]
+)
+def test_count_tasks_parametrized(tasks, expected):
+    assert count_tasks(tasks) == expected
+
+
+# Fixture Tests
+
+def test_count_tasks_with_fixture(sample_tasks):
+    assert count_tasks(sample_tasks) == 2
+
+
+def test_summary_with_fixture(sample_tasks):
+    assert get_task_summary(sample_tasks) == "You have 2 tasks"
