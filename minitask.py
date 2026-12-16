@@ -22,7 +22,7 @@ def main():
     add_task(tasks, "Study Python")
     add_task(tasks, "Learn Git")
 
-    print("My Tasks:", tasks)
+    print("My Tasks (Main):", tasks)
     print("Total Tasks:", count_tasks(tasks))
     print(get_task_summary(tasks))
 
